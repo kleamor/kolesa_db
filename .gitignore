@@ -1,0 +1,13 @@
+# Local PostgreSQL cluster files and bundled runtimes are machine-specific and large.
+runtime/
+__pycache__/
+**/__pycache__/
+
+# Generated build dependencies and render intermediates.
+presentation/.build/
+report/.render_*/
+
+# Office temporary lock files
+~$*.docx
+~$*.pptx
+presentation/.codex-finalizer/

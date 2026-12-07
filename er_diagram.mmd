@@ -1,0 +1,87 @@
+erDiagram
+    CITIES ||--o{ APP_USERS : home_city
+    CITIES ||--o{ LISTINGS : advertised_in
+    BRANDS ||--o{ MODELS : has
+    MODELS ||--o{ VEHICLES : describes
+    BODY_TYPES ||--o{ VEHICLES : classifies
+    FUEL_TYPES ||--o{ VEHICLES : powers
+    TRANSMISSIONS ||--o{ VEHICLES : equips
+    APP_USERS ||--o{ LISTINGS : sells
+    VEHICLES ||--o{ LISTINGS : advertised_as
+    LISTINGS ||--o{ LISTING_PHOTOS : displays
+    APP_USERS ||--o{ FAVORITES : saves
+    LISTINGS ||--o{ FAVORITES : saved_as
+    APP_USERS ||--o{ INQUIRIES : asks
+    LISTINGS ||--o{ INQUIRIES : receives
+    APP_USERS ||--o{ SALES : buys
+    LISTINGS ||--o| SALES : closes_with
+
+    CITIES {
+        int city_id PK
+        string city_name
+        string region_name
+    }
+    BRANDS {
+        int brand_id PK
+        string brand_name
+    }
+    MODELS {
+        int model_id PK
+        int brand_id FK
+        string model_name
+    }
+    BODY_TYPES {
+        int body_type_id PK
+        string body_type_name
+    }
+    FUEL_TYPES {
+        int fuel_type_id PK
+        string fuel_type_name
+    }
+    TRANSMISSIONS {
+        int transmission_id PK
+        string transmission_name
+    }
+    APP_USERS {
+        int user_id PK
+        int home_city_id FK
+        string email
+        string account_type
+    }
+    VEHICLES {
+        int vehicle_id PK
+        int model_id FK
+        int body_type_id FK
+        int fuel_type_id FK
+        int transmission_id FK
+    }
+    LISTINGS {
+        int listing_id PK
+        int vehicle_id FK
+        int seller_id FK
+        int city_id FK
+        decimal asking_price_kzt
+        string status
+    }
+    LISTING_PHOTOS {
+        int photo_id PK
+        int listing_id FK
+        int position_no
+    }
+    FAVORITES {
+        int user_id PK,FK
+        int listing_id PK,FK
+        date saved_at
+    }
+    INQUIRIES {
+        int inquiry_id PK
+        int listing_id FK
+        int buyer_id FK
+        string status
+    }
+    SALES {
+        int sale_id PK
+        int listing_id FK
+        int buyer_id FK
+        decimal sale_price_kzt
+    }
